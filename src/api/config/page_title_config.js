@@ -1,0 +1,1 @@
+export default		{"ai_assistant":"AI助手","property_home":"物业首页","property_service_detail":"物业请求详情","security_alert_list":"安全预警列表","resident_home":"居民首页","care_mode":"关怀模式","property_service_list":"物业服务请求列表","security_alert_detail":"安全预警详情","login":"登录页"}

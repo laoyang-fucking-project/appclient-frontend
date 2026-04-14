@@ -1,0 +1,105 @@
+{
+    "easycom": {
+        "autoscan": true,
+        "custom": {
+            "^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue",
+"fui-(.*)": "firstui-uni/firstui/fui-$1/fui-$1.vue","^base-(.*)": "@/components/base-$1.vue","qiun-data-charts": "@/uni_modules/qiun-data-charts/components/qiun-data-charts/qiun-data-charts.vue"
+        }
+    },
+    "pages": [{
+        "path": "pages/login/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "pages/web_view/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "pages/app_paused/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }] ,
+"subPackages":[{"root": "pagesA",
+"pages":[{
+        "path": "ai_assistant/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "care_mode/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "property_home/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "property_service_detail/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "property_service_list/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "resident_home/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "security_alert_detail/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "security_alert_list/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }]}],    "globalStyle": {
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "uni-app",
+        "navigationBarBackgroundColor": "#F8F8F8",
+        "backgroundColor": "#F8F8F8"
+    }
+}
