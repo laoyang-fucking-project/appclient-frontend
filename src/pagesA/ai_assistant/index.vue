@@ -5,15 +5,15 @@
       class="absolute left-0 top-0 h-screen w-full overflow-hidden"
       style="position: fixed;"
     >
-      <!-- 主背景层：深色渐变 -->
-      <view class="absolute inset-0 bg-gradient-to-br from-neutral-900 via-neutral-800 to-primary-900" />
-      
-      <!-- 几何光效点缀 -->
-      <view class="absolute -left-10 top-1/4 size-60 rounded-full bg-gradient-to-tr from-secondary-500/10 via-transparent to-transparent blur-3xl" />
-      <view class="absolute -right-10 bottom-1/3 size-80 rounded-full bg-gradient-to-tl from-primary-600/5 via-transparent to-transparent blur-3xl" />
-      
+      <!-- 主背景层：科技蓝渐变 -->
+      <view class="absolute inset-0 bg-gradient-to-b from-tech-blue-50 via-tech-blue-100 to-tech-blue-50" />
+
+      <!-- 科技风装饰元素 -->
+      <view class="absolute right-10 top-20 size-40 rounded-full bg-gradient-to-tr from-tech-blue-400/20 via-tech-blue-300/10 to-transparent blur-3xl" />
+      <view class="absolute left-10 bottom-20 size-32 rounded-full bg-gradient-to-bl from-tech-cyan-400/15 via-transparent to-transparent blur-3xl" />
+
       <!-- 顶部装饰线条 -->
-      <view class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-secondary-500/30 to-transparent" />
+      <view class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-tech-blue-300/40 to-transparent" />
     </view>
 
     <!-- 主内容区 -->
@@ -24,20 +24,20 @@
           <base-icon
             type="chatboxes-filled"
             size="28"
-            color="#f5c369"
+            color="#1890FF"
           />
-          <text class="text-title font-bold text-white">
+          <text class="text-title text-tech-blue-700 font-bold">
             社区AI助手
           </text>
         </view>
-        <text class="text-caption text-neutral-400">
+        <text class="text-caption text-tech-blue-600 font-semibold">
           智能问答，语音播报，为您提供专业的社区服务指南
         </text>
       </view>
 
       <!-- 快捷问题入口 -->
       <view class="mb-6">
-        <text class="mb-3 block text-subtitle text-neutral-300">
+        <text class="mb-3 block text-subtitle text-tech-blue-700 font-semibold">
           快捷提问
         </text>
         <scroll-view
@@ -48,7 +48,7 @@
             <view
               v-for="(item, idx) in quickQuestions"
               :key="idx"
-              class="shrink-0 rounded-full border border-primary-500/20 bg-gradient-to-r from-primary-600 to-primary-700 px-5 py-2.5 shadow-lg transition-all active:opacity-80"
+              class="shrink-0 rounded-full border border-tech-blue-100 bg-gradient-to-r from-tech-blue-500 to-tech-blue-600 px-5 py-2.5 shadow-lg transition-all active:opacity-80"
               @click="handleQuickQuestion(item.text)"
             >
               <text class="text-sm font-medium text-white">
@@ -62,7 +62,7 @@
       <!-- 聊天气泡区域 -->
       <scroll-view
         scroll-y
-        class="mb-4 flex-1 rounded-2xl border border-neutral-700 bg-neutral-800/50 p-3 backdrop-blur-sm"
+        class="mb-4 flex-1 rounded-2xl border border-tech-blue-100 bg-white p-3 shadow-md"
         :scroll-into-view="lastMsgAnchor"
         refresher-enabled
         :refresher-triggered="refreshing"
@@ -75,12 +75,12 @@
               <!-- AI头像 -->
               <image
                 src="https://www.codeflying.net/preview/ai-girl7.jpg"
-                class="size-10 rounded-full border-2 border-primary-500/40 object-cover shadow-md"
+                class="size-10 rounded-full border-2 border-tech-blue-400/40 object-cover shadow-md"
                 mode="aspectFill"
               />
               <!-- 气泡内容 -->
-              <view class="rounded-2xl border border-neutral-600 bg-neutral-700/80 px-4 py-3 shadow-lg">
-                <text class="text-sm text-neutral-200">
+              <view class="rounded-2xl border border-tech-blue-100 bg-white px-4 py-3 shadow-md">
+                <text class="text-sm text-neutral-700">
                   您好！我是您的社区AI助手，可以为您解答物业报修、访客预约、活动报名等问题，支持语音播报哦~
                 </text>
               </view>
@@ -103,20 +103,20 @@
               <image
                 v-if="msg.role == 'user'"
                 src="https://www.codeflying.net/preview/ai-boy4.jpg"
-                class="size-10 rounded-full border-2 border-secondary-500/40 object-cover shadow-md"
+                class="size-10 rounded-full border-2 border-tech-blue-400/40 object-cover shadow-md"
                 mode="aspectFill"
               />
               <image
                 v-else
                 src="https://www.codeflying.net/preview/ai-girl7.jpg"
-                class="size-10 rounded-full border-2 border-primary-500/40 object-cover shadow-md"
+                class="size-10 rounded-full border-2 border-tech-cyan-400/40 object-cover shadow-md"
                 mode="aspectFill"
               />
               
               <!-- 气泡内容 -->
               <view
-                class="rounded-2xl px-4 py-3 shadow-lg"
-                :class="msg.role == 'user' ? 'bg-gradient-to-r from-secondary-600 to-secondary-700 text-white' : 'bg-neutral-700/80 border border-neutral-600 text-neutral-200'"
+                class="rounded-2xl px-4 py-3 shadow-md"
+                :class="msg.role == 'user' ? 'bg-tech-blue-500 text-white' : 'bg-white border border-tech-blue-100 text-neutral-700'"
               >
                 <text
                   class="text-sm"
@@ -128,22 +128,22 @@
                 <!-- AI回答的语音控制 -->
                 <view
                   v-if="msg.role == 'assistant' && msg.audioUrl"
-                  class="mt-2 border-t border-neutral-600/50 pt-2"
+                  class="mt-2 border-t border-tech-blue-100 pt-2"
                 >
                   <view class="flex items-center gap-2">
                     <base-icon
                       :type="currentPlayingId == msg.id ? 'pause' : 'play'"
                       size="18"
-                      :color="currentPlayingId == msg.id ? '#f5c369' : '#737373'"
+                      :color="currentPlayingId == msg.id ? '#1890FF' : '#737373'"
                       class="active:opacity-70"
                       @click="toggleAudioPlay(msg.id, msg.audioUrl)"
                     />
-                    <text class="text-xs text-neutral-400">
+                    <text class="text-xs text-neutral-500">
                       点击播放语音
                     </text>
                   </view>
                 </view>
-                
+
                 <!-- 加载中状态 -->
                 <view
                   v-if="msg.loading"
@@ -153,9 +153,9 @@
                     type="spinner-cycle"
                     size="16"
                     class="animate-spin"
-                    color="#f5c369"
+                    color="#1890FF"
                   />
-                  <text class="text-xs text-neutral-400">
+                  <text class="text-xs text-neutral-500">
                     思考中...
                   </text>
                 </view>
@@ -168,7 +168,7 @@
       </scroll-view>
 
       <!-- 底部输入栏 -->
-      <view class="sticky inset-x-0 bottom-0 border-t border-neutral-800 bg-neutral-900/80 pb-4 pt-3 backdrop-blur-md">
+      <view class="sticky inset-x-0 bottom-0 border-t border-tech-blue-100 bg-white pb-4 pt-3">
         <view class="flex items-center gap-2">
           <uni-easyinput
             v-model="inputText"
@@ -180,9 +180,22 @@
             maxlength="-1"
             @confirm="handleSend"
           />
-          
+
+          <!-- 语音输入按钮 -->
           <view
-            class="flex items-center justify-center rounded-full bg-gradient-to-r from-secondary-500 to-secondary-600 p-3 shadow-lg transition-opacity active:opacity-80"
+            class="flex items-center justify-center rounded-full p-3 shadow-lg transition-all active:opacity-80"
+            :class="isRecording ? 'bg-danger-500' : 'bg-white border border-tech-blue-200'"
+            @click="toggleRecording"
+          >
+            <base-icon
+              :type="isRecording ? 'mic-filled' : 'mic'"
+              size="20"
+              color="#1890FF"
+            />
+          </view>
+
+          <view
+            class="flex items-center justify-center rounded-full bg-gradient-to-r from-tech-blue-500 to-tech-blue-600 p-3 shadow-lg transition-opacity active:opacity-80"
             :class="{'opacity-50': isLoading || !inputText.trim()}"
             @click="handleSend"
           >
@@ -201,7 +214,7 @@
             />
           </view>
         </view>
-        
+
         <text class="mt-2 block text-center text-xs text-neutral-500">
           支持语音播报，点击AI回答旁的播放按钮即可收听
         </text>
@@ -211,15 +224,15 @@
     <!-- 加载中遮罩 -->
     <view
       v-if="isLoading"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/80 backdrop-blur-md"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-tech-blue-50/80 backdrop-blur-md"
     >
       <view class="flex flex-col items-center">
         <view class="relative mb-3 size-16">
-          <view class="absolute inset-0 animate-ping rounded-full border-2 border-secondary-500/30" />
-          <view class="absolute inset-2 animate-spin rounded-full border-2 border-secondary-500" />
-          <view class="absolute inset-4 rounded-full bg-gradient-to-br from-secondary-500 to-secondary-600" />
+          <view class="absolute inset-0 animate-ping rounded-full border-2 border-tech-blue-400/30" />
+          <view class="absolute inset-2 animate-spin rounded-full border-2 border-tech-blue-500" />
+          <view class="absolute inset-4 rounded-full bg-gradient-to-br from-tech-blue-500 to-tech-cyan-500" />
         </view>
-        <text class="text-sm text-neutral-300">
+        <text class="text-sm text-tech-blue-700">
           AI思考中...
         </text>
       </view>
@@ -250,6 +263,10 @@ const lastMsgAnchor = ref('');
 const audioPlayer = ref(null);
 const currentPlayingId = ref('');
 
+// 录音相关
+const recorder = ref(null);
+const isRecording = ref(false);
+
 // 当前用户信息
 const currentUser = ref(null);
 // 会话ID
@@ -265,6 +282,11 @@ onUnload(() => {
   if (audioPlayer.value) {
     audioPlayer.value.destroy();
     audioPlayer.value = null;
+  }
+  // 销毁录音器
+  if (recorder.value) {
+    recorder.value.destroy();
+    recorder.value = null;
   }
 });
 
@@ -455,6 +477,58 @@ function handleQuickQuestion(text) {
   });
 }
 
+// 切换录音状态
+function toggleRecording() {
+  if (isRecording.value) {
+    // 停止录音
+    if (recorder.value) {
+      recorder.value.stop();
+    }
+  } else {
+    // 开始录音
+    if (!recorder.value) {
+      recorder.value = proxy.$app.audio.recorder();
+
+      // 监听录音开始
+      recorder.value.on('onStart', () => {
+        isRecording.value = true;
+        proxy.$app.ui.toast().message('开始录音...').then();
+      });
+
+      // 监听录音结束
+      recorder.value.on('onStop', async (data) => {
+        isRecording.value = false;
+
+        // 上传录音并转换为文字
+        try {
+          proxy.$app.ui.loading.showLoading('识别中...');
+
+          // 上传录音文件
+          const uploadRes = await recorder.value.upload(data);
+
+          if (uploadRes && uploadRes.url) {
+            // 这里模拟语音识别，实际项目中需要调用语音识别API
+            // 目前先用提示让用户手动输入
+            await proxy.$app.ui.toast().message('录音已保存，请手动输入问题');
+          }
+        } catch (error) {
+          console.error('录音上传失败:', error);
+          await proxy.$app.ui.toast().level('error').message('录音上传失败');
+        } finally {
+          proxy.$app.ui.loading.hideLoading();
+        }
+      });
+
+      // 监听录音时间更新
+      recorder.value.on('onTimeUpdate', (time) => {
+        // 可以显示录音时长
+      });
+    }
+
+    recorder.value.start();
+  }
+}
+
 // 切换音频播放
 function toggleAudioPlay(msgId, audioUrl) {
   if (currentPlayingId.value == msgId) {
@@ -518,15 +592,15 @@ function formatDate(date, format = "YYYY-MM-DD HH:mm:ss") {
 
 /* 输入框样式穿透 */
 ::v-deep .uni-easyinput__content {
-  background-color: rgba(38, 38, 38, 0.8) !important;
-  border: 1px solid rgba(245, 195, 105, 0.3) !important;
+  background-color: #ffffff !important;
+  border: 1px solid rgba(24, 144, 255, 0.3) !important;
   border-radius: 12px !important;
-  color: #f5f5f5 !important;
+  color: #262626 !important;
 }
 
 ::v-deep .uni-easyinput__content-input {
   background-color: transparent !important;
-  color: #f5f5f5 !important;
+  color: #262626 !important;
   border-radius: 12px !important;
 }
 
@@ -535,9 +609,9 @@ function formatDate(date, format = "YYYY-MM-DD HH:mm:ss") {
 }
 
 ::v-deep .uni-easyinput__content.input-focus {
-  border-color: #f5c369 !important;
-  box-shadow: 0 0 0 2px rgba(245, 195, 105, 0.2) !important;
-  background: rgba(38, 38, 38, 0.9) !important;
+  border-color: #1890FF !important;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2) !important;
+  background: #ffffff !important;
 }
 
 /* 滚动条样式 */
@@ -546,16 +620,16 @@ function formatDate(date, format = "YYYY-MM-DD HH:mm:ss") {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(38, 38, 38, 0.3);
+  background: rgba(24, 144, 255, 0.1);
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 195, 105, 0.5);
+  background: rgba(24, 144, 255, 0.4);
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 195, 105, 0.7);
+  background: rgba(24, 144, 255, 0.6);
 }
 </style>

@@ -133,6 +133,8 @@ export default {
         no_link_available: "暂无可用链接",
         link_copied: "链接已复制",
         reminder_sent: "已发送提醒",
-        reminder_failed: "发送提醒失败"
+        reminder_failed: "发送提醒失败",
+        remind_rate_limit: "操作过于频繁，请1分钟后再试",
+        copy_failed: "复制失败"
     }
 }

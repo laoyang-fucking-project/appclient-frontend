@@ -12,10 +12,8 @@ import {
 } from 'weapp-tailwindcss/vite';
 import autoprefixer from "autoprefixer";
 
-const uniPlatform = process.env.UNI_PLATFORM;
-const isH5 = uniPlatform === "h5";
-const isAppHarmony = uniPlatform === "app-harmony";
-const isApp = uniPlatform === "app" || isAppHarmony;
+const isH5 = process.env.UNI_PLATFORM === "h5";
+const isApp = process.env.UNI_PLATFORM === "app";
 const isMp = !isH5 && !isApp;
 const WeappTailwindcssDisabled = isH5 || isApp;
 
@@ -90,10 +88,6 @@ export default defineConfig(({
             }
         },
         build: {
-            ...(isBuild && isAppHarmony ? {
-                // 先保持构建稳定，随后对关键产物单独降级语法
-                target: 'es2015'
-            } : {}),
             // 🔥 小程序打包专属配置 - 只在这里改，不碰其他文件
             ...(isBuild && isMp ? {
                 // 1. 启用terser压缩（比默认的esbuild压缩率高30%）

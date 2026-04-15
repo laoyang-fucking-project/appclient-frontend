@@ -1,5 +1,6 @@
 <script setup>
 import formatError from "./utils/format";
+import storage from "@/config/storage";
 
 const {proxy} = getCurrentInstance();
 
@@ -94,6 +95,17 @@ const checkAppStatus = async () => {
 onLaunch((options) => {
   //设置语言
   mode.value = options.query.mode;
+  if (options.query.agent_token) storage.setItem('agent_token', options.query.agent_token)
+  if (options.query.sign) storage.setItem('agent_sign', options.query.sign)
+
+  // #ifdef H5
+  const urlParams = new URLSearchParams(window.location.search)
+  const agentToken = urlParams.get('agent_token')
+  const agentSign = urlParams.get('sign')
+  if (agentToken) storage.setItem('agent_token', agentToken)
+  if (agentSign) storage.setItem('agent_sign', agentSign)
+  // #endif
+
   console.log('===========', options.query)
   if (mode.value && mode.value === "preview") {
     document.body.classList.add('hide-nav')

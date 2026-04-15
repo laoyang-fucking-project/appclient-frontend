@@ -20,7 +20,7 @@
         <button class="btn-primary" @click="handleCopyLink">
           {{ $tt('app_paused.copy_link_text') }}
         </button>
-        <button class="btn-secondary" @click="handleRemindCreator">
+        <button class="btn-secondary" :class="{ 'btn-disabled': remindDisabled }" @click="handleRemindCreator">
           {{ $tt('app_paused.remind_creator_text') }}
         </button>
       </view>
@@ -35,6 +35,9 @@ const { proxy } = getCurrentInstance();
 
 // 重启链接
 const restartLink = ref('');
+
+// 提醒按钮限流：60s内最多1次
+const remindDisabled = ref(false);
 
 // 页面加载时获取重启链接
 onMounted(async () => {
@@ -79,6 +82,18 @@ const handleCopyLink = async () => {
   }
   // #endif
 
+  // #ifdef APP-PLUS
+  uni.setClipboardData({
+    data: link,
+    success: () => {
+      proxy.$app.ui.toast().message(proxy.$tt('app_paused.link_copied')).show();
+    },
+    fail: () => {
+      proxy.$app.ui.toast().message(proxy.$tt('app_paused.copy_failed')).show();
+    }
+  });
+  // #endif
+
   // #ifdef MP-WEIXIN
   uni.setClipboardData({
     data: link,
@@ -89,8 +104,18 @@ const handleCopyLink = async () => {
   // #endif
 };
 
-// 提醒创建者重启应用
+// 提醒创建者重启应用（60s内最多1次）
 const handleRemindCreator = async () => {
+  if (remindDisabled.value) {
+    proxy.$app.ui.toast().message(proxy.$tt('app_paused.remind_rate_limit')).show();
+    return;
+  }
+
+  remindDisabled.value = true;
+  setTimeout(() => {
+    remindDisabled.value = false;
+  }, 60000);
+
   try {
     const res = await proxy.$app.appStatus.sendCreator();
     if (res.success) {
@@ -232,5 +257,9 @@ const handleRemindCreator = async () => {
 
 .btn-secondary:active {
   opacity: 0.8;
+}
+
+.btn-disabled {
+  opacity: 0.5;
 }
 </style>

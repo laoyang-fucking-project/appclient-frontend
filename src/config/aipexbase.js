@@ -34,10 +34,16 @@ const getLanguageHeader = () => {
 }
 
 const requestClient = (url, options) => {
+    const agentToken = storage.getItem("agent_token");
+    const agentSign = storage.getItem("agent_sign");
+    const agentHeaders = {};
+    if (agentToken) agentHeaders['X-Agent-Token'] = agentToken;
+    if (agentSign) agentHeaders['X-Agent-Sign'] = agentSign;
+
     return service({
         url,
         method: options.method || "GET",
-        headers: {...options.headers, 'Accept-Language': getLanguageHeader()},
+        headers: {...options.headers, 'Accept-Language': getLanguageHeader(), ...agentHeaders},
         data: options.body ? JSON.parse(options.body) : {},
     })
 }

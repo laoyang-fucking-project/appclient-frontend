@@ -5,10 +5,10 @@
       class="absolute left-0 top-0 h-screen w-full overflow-hidden"
       style="position: fixed;"
     >
-      <view class="absolute inset-0 bg-gradient-to-br from-neutral-900 via-neutral-800 to-primary-900" />
-      <view class="absolute -left-10 top-1/4 size-60 rounded-full bg-gradient-to-tr from-secondary-500/10 via-transparent to-transparent blur-3xl" />
-      <view class="absolute -right-10 bottom-1/3 size-80 rounded-full bg-gradient-to-tl from-primary-600/5 via-transparent to-transparent blur-3xl" />
-      <view class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-secondary-500/30 to-transparent" />
+      <view class="absolute inset-0 bg-gradient-to-b from-tech-blue-50 via-tech-blue-100 to-tech-blue-50" />
+      <view class="absolute right-10 top-20 size-40 rounded-full bg-gradient-to-tr from-tech-blue-400/20 via-tech-blue-300/10 to-transparent blur-3xl" />
+      <view class="absolute left-10 bottom-20 size-32 rounded-full bg-gradient-to-bl from-tech-cyan-400/15 via-transparent to-transparent blur-3xl" />
+      <view class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-tech-blue-300/40 to-transparent" />
     </view>
 
     <!-- 主内容区域 -->
@@ -17,123 +17,40 @@
       <view class="mb-4">
         <view class="mb-3 flex items-center justify-between">
           <view>
-            <text class="text-hero font-extrabold text-white">
+            <text class="text-hero font-extrabold text-tech-blue-700">
               安全预警
             </text>
-            <text class="mt-1 block text-caption text-neutral-400">
+            <text class="mt-1 block text-caption text-tech-blue-600 font-semibold">
               实时掌握社区安全动态，共建平安家园
             </text>
           </view>
-          <view class="flex items-center gap-2">
-            <view 
-              class="rounded-full border border-neutral-700 bg-neutral-800 bg-opacity-70 p-2 backdrop-blur-sm transition-opacity active:opacity-80"
-              @click="showFilterPopup"
-            >
-              <base-icon
-                type="tune-filled"
-                size="20"
-                color="#f5c369"
-              />
-            </view>
-          </view>
         </view>
 
-        <!-- 搜索区域 -->
-        <view class="mb-4">
-          <view class="relative">
-            <uni-easyinput
-              v-model="searchKeyword"
-              type="text"
-              placeholder="搜索预警描述或处理进度..."
-              clearable
-              class="box-border"
-              @input="handleSearchInput"
+        <!-- 筛选器区域 -->
+        <view class="mb-4 flex gap-2">
+          <view class="flex-1">
+            <uni-data-select
+              v-model="activeTypeFilter"
+              :localdata="alertTypes"
+              placeholder="预警类型"
+              @change="onFilterChange"
             />
-            <view class="absolute right-2 top-1/2 -translate-y-1/2">
-              <base-icon
-                type="search"
-                size="18"
-                color="#737373"
-              />
-            </view>
           </view>
-        </view>
-
-        <!-- 筛选标签区域 -->
-        <scroll-view
-          scroll-x
-          class="mb-4 w-full"
-          :show-scrollbar="false"
-        >
-          <view class="inline-flex gap-3 pb-2">
-            <view 
-              v-for="type in alertTypes" 
-              :key="type.value"
-              :class="[
-                'shrink-0 rounded-full px-4 py-2 transition-all',
-                activeTypeFilter == type.value 
-                  ? 'bg-gradient-to-r from-secondary-500 to-secondary-600 shadow-lg' 
-                  : 'border border-neutral-700 bg-neutral-800 bg-opacity-60 backdrop-blur-sm'
-              ]"
-              @click="toggleTypeFilter(type.value)"
-            >
-              <text
-                :class="[
-                  'text-sm font-medium',
-                  activeTypeFilter == type.value ? 'text-neutral-900' : 'text-neutral-300'
-                ]"
-              >
-                {{ type.text }}
-              </text>
-            </view>
-            <view 
-              v-for="level in alertLevels" 
-              :key="level.value"
-              :class="[
-                'shrink-0 rounded-full px-4 py-2 transition-all',
-                activeLevelFilter == level.value 
-                  ? level.className
-                  : 'border border-neutral-700 bg-neutral-800 bg-opacity-60 backdrop-blur-sm'
-              ]"
-              @click="toggleLevelFilter(level.value)"
-            >
-              <text
-                :class="[
-                  'text-sm font-medium',
-                  activeLevelFilter == level.value ? 'text-white' : 'text-neutral-300'
-                ]"
-              >
-                {{ level.text }}
-              </text>
-            </view>
+          <view class="flex-1">
+            <uni-data-select
+              v-model="activeLevelFilter"
+              :localdata="alertLevels"
+              placeholder="预警等级"
+              @change="onFilterChange"
+            />
           </view>
-        </scroll-view>
-
-        <!-- 数据统计卡片 -->
-        <view class="mb-4 grid grid-cols-3 gap-3">
-          <view class="rounded-xl border border-neutral-700 bg-neutral-800 bg-opacity-70 p-3 backdrop-blur-md">
-            <text class="mb-1 block text-caption text-neutral-400">
-              预警总数
-            </text>
-            <text class="block text-title text-white">
-              {{ totalAlerts }}
-            </text>
-          </view>
-          <view class="rounded-xl border border-neutral-700 bg-neutral-800 bg-opacity-70 p-3 backdrop-blur-md">
-            <text class="mb-1 block text-caption text-neutral-400">
-              待处理
-            </text>
-            <text class="block text-title text-warning-500">
-              {{ pendingCount }}
-            </text>
-          </view>
-          <view class="rounded-xl border border-neutral-700 bg-neutral-800 bg-opacity-70 p-3 backdrop-blur-md">
-            <text class="mb-1 block text-caption text-neutral-400">
-              高等级
-            </text>
-            <text class="block text-title text-danger-500">
-              {{ highLevelCount }}
-            </text>
+          <view class="flex-1">
+            <uni-data-select
+              v-model="activeStatusFilter"
+              :localdata="alertStatuses"
+              placeholder="预警状态"
+              @change="onFilterChange"
+            />
           </view>
         </view>
 
@@ -142,7 +59,7 @@
           scroll-y 
           :refresher-enabled="true"
           :refresher-triggered="refreshing"
-          class="h-[calc(100vh-320px)]"
+          class="h-[calc(100vh-180px)]"
           @refresherrefresh="onRefresh"
           @scrolltolower="loadMore"
         >
@@ -150,7 +67,7 @@
             <view 
               v-for="alert in alertList" 
               :key="alert.security_alert_id"
-              class="active-scale mb-4 overflow-hidden rounded-2xl border border-neutral-700 bg-neutral-800 bg-opacity-70 shadow-2xl backdrop-blur-md transition-transform"
+              class="active-scale mb-4 overflow-hidden rounded-2xl border border-tech-blue-100 bg-white shadow-md transition-transform"
               @click="goToDetail(alert.security_alert_id)"
             >
               <!-- 卡片头部状态条 -->
@@ -171,7 +88,7 @@
                         size="18" 
                         :color="getTypeColor(alert.alert_type_enum_alert_type_enum_id_1)"
                       />
-                      <text class="text-subtitle font-semibold text-white">
+                      <text class="text-subtitle font-semibold text-tech-blue-700">
                         {{ getTypeName(alert.alert_type_enum_alert_type_enum_id_1) }}预警
                       </text>
                       <view
@@ -183,7 +100,7 @@
                         {{ getLevelName(alert.alert_level_enum_alert_level_enum_id_1) }}
                       </view>
                     </view>
-                    <text class="text-caption text-neutral-400">
+                    <text class="text-caption text-tech-blue-500">
                       {{ formatDate(alert.create_time) }}
                     </text>
                   </view>
@@ -199,7 +116,7 @@
 
                 <!-- 描述内容 -->
                 <view class="mb-3">
-                  <text class="line-clamp-2 text-body text-neutral-300">
+                  <text class="line-clamp-2 text-body text-tech-blue-600">
                     {{ alert.description || '系统检测到安全异常，请关注处理进展。' }}
                   </text>
                 </view>
@@ -213,37 +130,37 @@
                     <base-icon
                       type="redo"
                       size="14"
-                      color="#f5c369"
+                      color="#1890FF"
                     />
-                    <text class="text-caption font-medium text-secondary-500">
+                    <text class="text-caption font-medium text-tech-blue-600">
                       处理进度
                     </text>
                   </view>
-                  <text class="text-body text-neutral-300">
+                  <text class="text-body text-tech-blue-600">
                     {{ alert.process_progress }}
                   </text>
                 </view>
 
                 <!-- 底部信息 -->
-                <view class="flex items-center justify-between border-t border-neutral-700 pt-3">
+                <view class="flex items-center justify-between border-t border-tech-blue-100 pt-3">
                   <view class="flex items-center gap-2">
                     <base-icon
                       type="person"
                       size="14"
                       color="#737373"
                     />
-                    <text class="text-caption text-neutral-500">
+                    <text class="text-caption text-tech-blue-500">
                       上报：{{ alert.phone_number || '匿名用户' }}
                     </text>
                   </view>
                   <view class="flex items-center gap-1">
-                    <text class="text-caption text-neutral-400">
+                    <text class="text-caption text-tech-blue-500">
                       查看详情
                     </text>
                     <base-icon
                       type="arrow-right"
                       size="14"
-                      color="#737373"
+                      color="#1890FF"
                     />
                   </view>
                 </view>
@@ -255,7 +172,7 @@
               v-if="hasMore"
               class="py-4 text-center"
             >
-              <text class="text-caption text-neutral-400">
+              <text class="text-caption text-tech-blue-500">
                 上拉加载更多...
               </text>
             </view>
@@ -263,7 +180,7 @@
               v-else
               class="py-4 text-center"
             >
-              <text class="text-caption text-neutral-500">
+              <text class="text-caption text-tech-blue-500">
                 没有更多数据了
               </text>
             </view>
@@ -278,13 +195,10 @@
               <base-icon
                 type="checkmarkempty"
                 size="48"
-                color="#404040"
+                color="#1890FF"
               />
-              <text class="mb-2 mt-4 text-title text-neutral-500">
-                暂无安全预警
-              </text>
-              <text class="text-body text-neutral-600">
-                社区安全状况良好，继续保持
+              <text class="mb-2 mt-4 text-title text-tech-blue-600">
+                暂无预警信息
               </text>
             </view>
           </view>
@@ -294,117 +208,22 @@
       <!-- 自定义loading -->
       <view
         v-if="loading"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/90 backdrop-blur-md"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-white/90 backdrop-blur-md"
       >
         <view class="flex flex-col items-center">
           <view class="relative mb-4 size-20">
-            <view class="absolute inset-0 animate-ping rounded-full border-2 border-secondary-500/30" />
-            <view class="absolute inset-2 animate-spin rounded-full border-2 border-secondary-500" />
-            <view class="absolute inset-4 rounded-full bg-gradient-to-br from-secondary-500 to-secondary-600" />
+            <view class="absolute inset-0 animate-ping rounded-full border-2 border-tech-blue-500/30" />
+            <view class="absolute inset-2 animate-spin rounded-full border-2 border-tech-blue-500" />
+            <view class="absolute inset-4 rounded-full bg-gradient-to-br from-tech-blue-500 to-tech-blue-600" />
           </view>
-          <text class="text-sm font-light tracking-wider text-neutral-300">
+          <text class="text-sm font-light tracking-wider text-tech-blue-600">
             正在加载安全数据...
           </text>
-          <text class="mt-1 text-xs text-neutral-500">
+          <text class="mt-1 text-xs text-tech-blue-500">
             智慧社区，安全互联
           </text>
         </view>
       </view>
-
-      <!-- 筛选弹窗 -->
-      <uni-popup
-        ref="filterPopupRef"
-        type="center"
-      >
-        <view class="w-80 rounded-lg bg-white p-4">
-          <text class="mb-4 block text-title font-bold text-neutral-900">
-            筛选条件
-          </text>
-          
-          <uni-forms
-            label-position="top"
-            label-width="100%"
-          >
-            <!-- 预警类型筛选 -->
-            <uni-forms-item
-              label="预警类型"
-              name="type"
-            >
-              <uni-data-select
-                v-model="filterForm.type"
-                :localdata="alertTypes"
-                placeholder="请选择类型"
-                clearable
-              />
-            </uni-forms-item>
-
-            <!-- 预警等级筛选 -->
-            <uni-forms-item
-              label="预警等级"
-              name="level"
-            >
-              <uni-data-select
-                v-model="filterForm.level"
-                :localdata="alertLevels"
-                placeholder="请选择等级"
-                clearable
-              />
-            </uni-forms-item>
-
-            <!-- 预警状态筛选 -->
-            <uni-forms-item
-              label="预警状态"
-              name="status"
-            >
-              <uni-data-select
-                v-model="filterForm.status"
-                :localdata="alertStatuses"
-                placeholder="请选择状态"
-                clearable
-              />
-            </uni-forms-item>
-
-            <!-- 时间范围筛选 -->
-            <uni-forms-item
-              label="时间范围"
-              name="dateRange"
-            >
-              <view class="flex gap-2">
-                <uni-datetime-picker
-                  v-model="filterForm.startDate"
-                  type="date"
-                  placeholder="开始日期"
-                  class="flex-1"
-                />
-                <text class="self-center text-neutral-400">
-                  至
-                </text>
-                <uni-datetime-picker
-                  v-model="filterForm.endDate"
-                  type="date"
-                  placeholder="结束日期"
-                  class="flex-1"
-                />
-              </view>
-            </uni-forms-item>
-          </uni-forms>
-
-          <view class="mt-6 flex gap-3">
-            <view 
-              class="flex-1 rounded-lg bg-neutral-100 py-3 text-center font-medium text-neutral-700 transition-opacity active:opacity-80"
-              @click="resetFilter"
-            >
-              重置
-            </view>
-            <view 
-              class="flex-1 rounded-lg bg-gradient-to-r from-secondary-500 to-secondary-600 py-3 text-center font-medium text-white transition-opacity active:opacity-90"
-              @click="applyFilter"
-            >
-              应用
-            </view>
-          </view>
-        </view>
-      </uni-popup>
     </view>
   </base-layout>
 </template>
@@ -413,42 +232,34 @@
 const { proxy } = getCurrentInstance();
 
 // 响应式数据
-const searchKeyword = ref('');
 const alertList = ref([]);
 const loading = ref(false);
 const refreshing = ref(false);
 const hasMore = ref(true);
 const currentPage = ref(1);
 const pageSize = ref(10);
-const totalAlerts = ref(0);
-const pendingCount = ref(0);
-const highLevelCount = ref(0);
 
 // 筛选相关
 const activeTypeFilter = ref(null);
 const activeLevelFilter = ref(null);
-const filterPopupRef = ref(null);
-const filterForm = ref({
-  type: null,
-  level: null,
-  status: null,
-  startDate: '',
-  endDate: '',
-});
+const activeStatusFilter = ref(null);
 
 // 枚举数据
 const alertTypes = ref([
+  { value: null, text: '全部' },
   { value: 1, text: '火情' },
   { value: 2, text: '燃气' },
 ]);
 
 const alertLevels = ref([
+  { value: null, text: '全部' },
   { value: 1, text: '低', className: 'bg-success-500' },
   { value: 2, text: '中', className: 'bg-warning-500' },
   { value: 3, text: '高', className: 'bg-danger-500' },
 ]);
 
 const alertStatuses = ref([
+  { value: null, text: '全部' },
   { value: 1, text: '待处理' },
   { value: 2, text: '处理中' },
   { value: 3, text: '已处理' },
@@ -487,24 +298,8 @@ async function loadAlertData(reset = false) {
       query.eq('alert_level_enum_alert_level_enum_id_1', activeLevelFilter.value);
     }
     
-    if (filterForm.value.status) {
-      query.eq('alert_status_enum_alert_status_enum_id_1', filterForm.value.status);
-    }
-    
-    if (filterForm.value.startDate) {
-      query.gte('create_time', `${filterForm.value.startDate} 00:00:00`);
-    }
-    
-    if (filterForm.value.endDate) {
-      query.lte('create_time', `${filterForm.value.endDate} 23:59:59`);
-    }
-    
-    // 添加搜索条件
-    if (searchKeyword.value) {
-      query.or(q => {
-        q.like('description', `%${searchKeyword.value}%`);
-        q.like('process_progress', `%${searchKeyword.value}%`);
-      });
+    if (activeStatusFilter.value) {
+      query.eq('alert_status_enum_alert_status_enum_id_1', activeStatusFilter.value);
     }
     
     // 按时间降序排序
@@ -521,11 +316,8 @@ async function loadAlertData(reset = false) {
         alertList.value = [...alertList.value, ...newData];
       }
       
-      totalAlerts.value = result.data.total || 0;
-      hasMore.value = alertList.value.length < totalAlerts.value;
-      
-      // 计算统计数据
-      calculateStatistics();
+      const totalAlerts = result.data.total || 0;
+      hasMore.value = alertList.value.length < totalAlerts;
     } else {
       await proxy.$app.ui.toast().level('error').message('加载失败').duration(3000);
     }
@@ -538,63 +330,8 @@ async function loadAlertData(reset = false) {
   }
 }
 
-// 计算统计数据
-function calculateStatistics() {
-  pendingCount.value = alertList.value.filter(item => item.alert_status_enum_alert_status_enum_id_1 == 1).length;
-  highLevelCount.value = alertList.value.filter(item => item.alert_level_enum_alert_level_enum_id_1 == 3).length;
-}
-
-// 搜索输入处理
-function handleSearchInput() {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => {
-    loadAlertData(true);
-  }, 500);
-}
-
-// 切换类型筛选
-function toggleTypeFilter(type) {
-  if (activeTypeFilter.value == type) {
-    activeTypeFilter.value = null;
-  } else {
-    activeTypeFilter.value = type;
-  }
-  loadAlertData(true);
-}
-
-// 切换等级筛选
-function toggleLevelFilter(level) {
-  if (activeLevelFilter.value == level) {
-    activeLevelFilter.value = null;
-  } else {
-    activeLevelFilter.value = level;
-  }
-  loadAlertData(true);
-}
-
-// 显示筛选弹窗
-function showFilterPopup() {
-  proxy.$refs.filterPopupRef.open();
-}
-
-// 应用筛选
-function applyFilter() {
-  proxy.$refs.filterPopupRef.close();
-  loadAlertData(true);
-}
-
-// 重置筛选
-function resetFilter() {
-  filterForm.value = {
-    type: null,
-    level: null,
-    status: null,
-    startDate: '',
-    endDate: '',
-  };
-  activeTypeFilter.value = null;
-  activeLevelFilter.value = null;
-  proxy.$refs.filterPopupRef.close();
+// 筛选变化处理
+function onFilterChange() {
   loadAlertData(true);
 }
 
@@ -683,8 +420,8 @@ function getStatusName(statusId) {
 // 工具函数：获取状态徽章类
 function getStatusBadgeClass(statusId) {
   switch (statusId) {
-    case 1: return 'bg-warning-500/20 text-warning-500';
-    case 2: return 'bg-primary-500/20 text-primary-500';
+    case 1: return 'bg-danger-500/20 text-danger-500';
+    case 2: return 'bg-warning-500/20 text-warning-500';
     case 3: return 'bg-success-500/20 text-success-500';
     default: return 'bg-neutral-500/20 text-neutral-500';
   }
@@ -692,17 +429,17 @@ function getStatusBadgeClass(statusId) {
 </script>
 
 <style>
-/* 表单样式穿透 - 遵循全局统一规范 */
+/* 表单样式穿透 - 科技蓝风格 */
 ::v-deep .uni-easyinput__content {
-  background-color: rgba(26, 26, 26, 0.8) !important;
-  border: 1px solid rgba(245, 195, 105, 0.3) !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e6ecf4 !important;
   border-radius: 12px !important;
-  color: #f5f5f5 !important;
+  color: #262626 !important;
 }
 
 ::v-deep .uni-easyinput__content-input {
   background-color: transparent !important;
-  color: #f5f5f5 !important;
+  color: #262626 !important;
   border-radius: 12px !important;
 }
 
@@ -711,21 +448,21 @@ function getStatusBadgeClass(statusId) {
 }
 
 ::v-deep .uni-easyinput__content.input-focus {
-  border-color: #f5c369 !important;
-  box-shadow: 0 0 0 2px rgba(245, 195, 105, 0.2) !important;
-  background: rgba(38, 38, 38, 0.9) !important;
+  border-color: #1890FF !important;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2) !important;
+  background: #ffffff !important;
 }
 
 /* 下拉选择器样式 */
 ::v-deep .uni-data-select {
-  background-color: rgba(26, 26, 26, 0.8) !important;
-  border: 1px solid rgba(245, 195, 105, 0.3) !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e6ecf4 !important;
   border-radius: 12px !important;
-  color: #f5f5f5 !important;
+  color: #262626 !important;
 }
 
 ::v-deep .uni-data-select__input {
-  color: #f5f5f5 !important;
+  color: #262626 !important;
 }
 
 ::v-deep .uni-data-select__placeholder {
@@ -734,14 +471,14 @@ function getStatusBadgeClass(statusId) {
 
 /* 日期选择器样式 */
 ::v-deep .uni-date-editor--x {
-  background-color: rgba(26, 26, 26, 0.8) !important;
-  border: 1px solid rgba(245, 195, 105, 0.3) !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e6ecf4 !important;
   border-radius: 12px !important;
 }
 
 ::v-deep .uni-date__x-input {
   background-color: transparent !important;
-  color: #f5f5f5 !important;
+  color: #262626 !important;
 }
 
 ::v-deep .uni-date__x-input:empty::before {

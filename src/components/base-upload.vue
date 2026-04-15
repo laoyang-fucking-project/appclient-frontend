@@ -34,7 +34,7 @@ const props = defineProps({
   mediaType: {type: String, default: 'image'}, // 'image' | 'video' | 'all'
   mode: {type: String, default: 'grid'},
   title: {type: String, default: ''},
-  maxSize: {type: Number, default: 50}, // MB
+  maxSize: {type: Number, default: 5}, // MB
   initialFiles: {type: [Array, String], default: () => []} // 可以是对象数组或URL字符串数组
 })
 // #endif
@@ -50,7 +50,7 @@ const props = defineProps({
   mediaType: {type: String, default: 'image'}, // 'image' | 'video' | 'all'
   mode: {type: String, default: 'grid'},
   title: {type: String, default: ''},
-  maxSize: {type: Number, default: 50}, // MB
+  maxSize: {type: Number, default: 5}, // MB
   initialFiles: {type: [Array, String], default: () => []} // 可以是对象数组或URL字符串数组
 })
 // #endif

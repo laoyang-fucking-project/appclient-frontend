@@ -1,49 +1,59 @@
 <template>
   <base-layout>
     <!-- 主页面容器 -->
-    <view class="min-h-screen bg-gradient-to-b from-neutral-900 to-neutral-950 pb-20">
+    <view class="min-h-screen bg-gradient-to-b from-tech-blue-50 via-tech-blue-100 to-tech-blue-50 pb-20">
       <!-- 科技感背景装饰 -->
       <view class="pointer-events-none absolute left-0 top-0 h-64 w-full overflow-hidden">
-        <view class="absolute left-0 top-0 size-full bg-gradient-to-br from-neutral-800/30 via-transparent to-neutral-900/20" />
-        <view class="absolute right-10 top-20 size-40 rounded-full bg-gradient-to-tr from-secondary-500/5 via-transparent to-transparent blur-3xl" />
-        <view class="absolute bottom-10 left-10 size-32 rounded-full bg-gradient-to-bl from-primary-600/5 via-transparent to-transparent blur-3xl" />
+        <view class="absolute left-0 top-0 size-full bg-gradient-to-br from-tech-blue-200/30 via-transparent to-transparent" />
+        <view class="absolute right-10 top-20 size-40 rounded-full bg-gradient-to-tr from-tech-blue-400/20 via-tech-blue-300/10 to-transparent blur-3xl" />
+        <view class="absolute left-10 bottom-20 size-32 rounded-full bg-gradient-to-bl from-tech-cyan-400/15 via-transparent to-transparent blur-3xl" />
       </view>
+
+      <!-- 几何线条装饰 -->
+      <view class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-tech-blue-300/40 to-transparent" />
 
       <!-- 页面头部 -->
       <view class="relative z-10 p-4 pt-6">
         <view class="mb-6 flex items-center justify-between">
           <view>
             <view class="mb-1 flex items-center gap-2">
-              <text class="text-hero font-extrabold text-white">
+              <text class="text-hero font-bold text-tech-blue-700">
                 物业工作台
               </text>
             </view>
             <view class="flex items-center gap-2">
-              <base-icon type="person-filled" size="14" color="#f5c369" />
-              <text class="text-subtitle font-medium text-secondary-500">
+              <base-icon type="person-filled" size="14" color="#1890FF" />
+              <text class="text-subtitle font-semibold text-tech-blue-600">
                 {{ userInfo.username || '物业人员' }}
               </text>
-              <text class="text-body text-neutral-400">
-                ·
-              </text>
-              <text class="text-body text-primary-300">
+              <text class="rounded-full bg-tech-blue-500 px-2 py-0.5 text-caption font-medium text-white">
                 {{ userInfo.role_name || '物业' }}
               </text>
             </view>
           </view>
           <view class="flex items-center gap-3">
             <view
-              class="active-scale flex size-10 items-center justify-center rounded-full border border-neutral-600 bg-gradient-to-r from-neutral-800 to-neutral-700 transition-transform"
+              class="active-scale flex size-10 items-center justify-center rounded-full border border-tech-blue-200 bg-white shadow-md transition-transform"
               @click="refreshAllData"
             >
               <base-icon
                 type="refresh"
                 size="20"
-                color="#f5c369"
+                color="#1890FF"
               />
             </view>
             <view
-              class="active-scale flex size-10 items-center justify-center rounded-full bg-gradient-to-r from-secondary-500 to-secondary-600 shadow-lg transition-transform"
+              class="active-scale flex size-10 items-center justify-center rounded-full bg-gradient-to-r from-tech-blue-500 to-tech-blue-600 shadow-lg transition-transform"
+              @click="goToSmartHome"
+            >
+              <base-icon
+                type="home-filled"
+                size="20"
+                color="#ffffff"
+              />
+            </view>
+            <view
+              class="active-scale flex size-10 items-center justify-center rounded-full bg-gradient-to-r from-tech-blue-500 to-tech-blue-600 shadow-lg transition-transform"
               @click="goToAI"
             >
               <base-icon
@@ -57,78 +67,78 @@
 
         <!-- 今日数据概览 -->
         <view class="mb-6 grid grid-cols-2 gap-3">
-          <view class="rounded-2xl border border-neutral-700 bg-neutral-800/70 p-4 backdrop-blur-sm">
+          <view class="rounded-2xl border border-tech-blue-100 bg-white p-4 shadow-md">
             <view class="mb-2 flex items-center gap-2">
               <base-icon
                 type="fire"
                 size="18"
                 color="#ff3333"
               />
-              <text class="text-subtitle font-semibold text-white">
+              <text class="text-subtitle font-semibold text-tech-blue-700">
                 紧急预警
               </text>
             </view>
-            <text class="block text-title font-bold text-white">
+            <text class="block text-title font-bold text-neutral-900">
               {{ urgentAlertsCount }}
             </text>
-            <text class="text-caption text-neutral-400">
+            <text class="text-caption text-tech-blue-500">
               待处理
             </text>
           </view>
 
-          <view class="rounded-2xl border border-neutral-700 bg-neutral-800/70 p-4 backdrop-blur-sm">
+          <view class="rounded-2xl border border-tech-blue-100 bg-white p-4 shadow-md">
             <view class="mb-2 flex items-center gap-2">
               <base-icon
                 type="cart"
                 size="18"
-                color="#f5c369"
+                color="#08979C"
               />
-              <text class="text-subtitle font-semibold text-white">
+              <text class="text-subtitle font-semibold text-tech-blue-700">
                 服务请求
               </text>
             </view>
-            <text class="block text-title font-bold text-white">
+            <text class="block text-title font-bold text-neutral-900">
               {{ pendingRequestsCount }}
             </text>
-            <text class="text-caption text-neutral-400">
+            <text class="text-caption text-tech-blue-500">
               待处理
             </text>
           </view>
 
-          <view class="rounded-2xl border border-neutral-700 bg-neutral-800/70 p-4 backdrop-blur-sm">
+          <view class="rounded-2xl border border-tech-blue-100 bg-white p-4 shadow-md">
             <view class="mb-2 flex items-center gap-2">
               <base-icon
                 type="gear"
                 size="18"
                 color="#33bf71"
               />
-              <text class="text-subtitle font-semibold text-white">
+              <text class="text-subtitle font-semibold text-tech-blue-700">
                 设备正常
               </text>
             </view>
-            <text class="block text-title font-bold text-white">
+            <text class="block text-title font-bold text-neutral-900">
               {{ normalDevicesCount }}
             </text>
-            <text class="text-caption text-neutral-400">
+            <text class="text-caption text-tech-blue-500">
               运行中
             </text>
           </view>
 
-          <view class="rounded-2xl border border-neutral-700 bg-neutral-800/70 p-4 backdrop-blur-sm">
+          <view class="rounded-2xl border border-tech-blue-100 bg-white p-4 shadow-md">
             <view class="mb-2 flex items-center gap-2">
               <base-icon
                 type="person"
                 size="18"
-                color="#339cff"
+                color="#1890FF"
               />
-              <text class="text-subtitle font-semibold text-white">
+              <text class="text-subtitle font-semibold text-tech-blue-700">
                 在线居民
               </text>
             </view>
-            <text class="block text-title font-bold text-white">
+            <text class="block text-title font-bold text-neutral-900">
               {{ onlineResidents }}
             </text>
-            <text class="text-caption text-neutral-400">
+            <text class="text-caption text-tech-blue-500">
               今日活跃
             </text>
           </view>
@@ -139,6 +149,10 @@
       <scroll-view
         scroll-y
         class="h-[calc(100vh-320px)] px-4"
+        :refresher-enabled="true"
+        :refresher-triggered="isRefreshing"
+        @refresherrefresh="onRefresh"
+        @scrolltolower="onLoadMore"
       >
         <!-- 安全预警管理 -->
         <view class="mb-6">
@@ -149,7 +163,7 @@
                 size="20"
                 color="#ff3333"
               />
-              <text class="text-subtitle font-semibold text-white">
+              <text class="text-subtitle font-semibold text-tech-blue-700">
                 安全预警
               </text>
               <uni-badge
@@ -159,15 +173,15 @@
               />
             </view>
             <view
-              class="active-scale flex items-center gap-1 rounded-full border border-neutral-700 bg-neutral-800/50 px-3 py-1 transition-transform"
+              class="active-scale flex items-center gap-1 rounded-full border border-tech-blue-200 bg-white px-3 py-1 shadow-sm transition-transform"
               @click="filterAlerts = !filterAlerts"
             >
               <base-icon
                 :type="filterAlerts ? 'checkmarkempty' : 'tune'"
                 size="14"
-                color="#f5c369"
+                color="#08979C"
               />
-              <text class="text-caption text-neutral-300">
+              <text class="text-caption text-neutral-700">
                 {{ filterAlerts ? '显示全部' : '仅紧急' }}
               </text>
             </view>
@@ -177,19 +191,19 @@
             v-if="alertsLoading"
             class="flex justify-center py-8"
           >
-            <view class="size-8 animate-spin rounded-full border-2 border-secondary-500/30 border-t-secondary-500" />
+            <view class="size-8 animate-spin rounded-full border-2 border-tech-blue-500/30 border-t-tech-blue-500" />
           </view>
 
           <view
             v-else-if="displayAlerts.length == 0"
-            class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-700 bg-neutral-800/30 p-8"
+            class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-tech-blue-200 bg-white p-8"
           >
             <base-icon
               type="checkmarkempty"
               size="32"
               color="#33bf71"
             />
-            <text class="mt-3 text-body text-neutral-400">
+            <text class="mt-3 text-body text-neutral-700">
               暂无安全预警
             </text>
             <text class="mt-1 text-caption text-neutral-500">
@@ -201,10 +215,10 @@
             v-else
             class="space-y-3"
           >
-            <view 
-              v-for="alert in displayAlerts" 
+            <view
+              v-for="alert in displayAlerts"
               :key="alert.security_alert_id"
-              class="active-scale rounded-xl border border-neutral-700 bg-neutral-800/60 p-4 backdrop-blur-sm transition-transform"
+              class="active-scale rounded-xl border border-tech-blue-100 bg-white p-4 shadow-md transition-transform"
               @click="goToAlertDetail(alert.security_alert_id)"
             >
               <view class="mb-3 flex items-start justify-between">
@@ -222,7 +236,7 @@
                       size="small"
                     />
                   </view>
-                  <text class="line-clamp-1 block text-body font-medium text-white">
+                  <text class="line-clamp-1 block text-body font-medium text-neutral-900">
                     {{ alert.description || '安全预警事件' }}
                   </text>
                 </view>
@@ -233,7 +247,7 @@
                 />
               </view>
 
-              <view class="flex items-center justify-between border-t border-neutral-700 pt-3">
+              <view class="flex items-center justify-between border-t border-tech-blue-100 pt-3">
                 <view class="flex items-center gap-3">
                   <view class="flex items-center gap-1">
                     <base-icon
@@ -241,7 +255,7 @@
                       size="12"
                       color="#a3a3a3"
                     />
-                    <text class="text-caption text-neutral-400">
+                    <text class="text-caption text-neutral-500">
                       {{ alert.phone_number || '居民上报' }}
                     </text>
                   </view>
@@ -251,16 +265,16 @@
                       size="12"
                       color="#a3a3a3"
                     />
-                    <text class="text-caption text-neutral-400">
+                    <text class="text-caption text-neutral-500">
                       {{ formatTime(alert.create_time) }}
                     </text>
                   </view>
                 </view>
                 <view class="flex items-center gap-2">
-                  <text class="text-caption font-medium text-secondary-500">
+                  <text class="text-caption font-medium text-tech-blue-600">
                     处理进度
                   </text>
-                  <text class="text-caption font-semibold text-white">
+                  <text class="text-caption font-semibold text-neutral-900">
                     {{ alert.process_progress || '待分配' }}
                   </text>
                 </view>
@@ -276,9 +290,9 @@
               <base-icon
                 type="cart-filled"
                 size="20"
-                color="#f5c369"
+                color="#08979C"
               />
-              <text class="text-subtitle font-semibold text-white">
+              <text class="text-subtitle font-semibold text-tech-blue-700">
                 服务请求
               </text>
               <uni-badge
@@ -288,7 +302,7 @@
               />
             </view>
             <view
-              class="active-scale flex items-center gap-1 rounded-full bg-gradient-to-r from-secondary-500 to-secondary-600 px-3 py-1 transition-transform"
+              class="active-scale flex items-center gap-1 rounded-full bg-gradient-to-r from-tech-blue-500 to-tech-blue-600 px-3 py-1 transition-transform"
               @click="showAddRequestPopup = true"
             >
               <base-icon
@@ -306,19 +320,19 @@
             v-if="requestsLoading"
             class="flex justify-center py-8"
           >
-            <view class="size-8 animate-spin rounded-full border-2 border-secondary-500/30 border-t-secondary-500" />
+            <view class="size-8 animate-spin rounded-full border-2 border-tech-blue-500/30 border-t-tech-blue-500" />
           </view>
 
           <view
             v-else-if="requests.length == 0"
-            class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-700 bg-neutral-800/30 p-8"
+            class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-tech-blue-200 bg-white p-8"
           >
             <base-icon
               type="cart"
               size="32"
               color="#737373"
             />
-            <text class="mt-3 text-body text-neutral-400">
+            <text class="mt-3 text-body text-neutral-700">
               暂无服务请求
             </text>
             <text class="mt-1 text-caption text-neutral-500">
@@ -330,10 +344,10 @@
             v-else
             class="space-y-3"
           >
-            <view 
-              v-for="request in requests" 
+            <view
+              v-for="request in requests"
               :key="request.property_service_request_id"
-              class="active-scale rounded-xl border border-neutral-700 bg-neutral-800/60 p-4 backdrop-blur-sm transition-transform"
+              class="active-scale rounded-xl border border-tech-blue-100 bg-white p-4 shadow-md transition-transform"
               @click="goToRequestDetail(request.property_service_request_id)"
             >
               <view class="mb-3 flex items-start justify-between">
@@ -345,7 +359,7 @@
                       size="small"
                       circle
                     />
-                    <text class="text-body font-medium text-white">
+                    <text class="text-body font-medium text-neutral-900">
                       {{ request.description ? request.description.substring(0, 40) + (request.description.length > 40 ? '...' : '') : '服务请求' }}
                     </text>
                   </view>
@@ -356,7 +370,7 @@
                         size="12"
                         color="#a3a3a3"
                       />
-                      <text class="text-caption text-neutral-400">
+                      <text class="text-caption text-neutral-500">
                         {{ request.phone_number || '居民' }}
                       </text>
                     </view>
@@ -366,7 +380,7 @@
                         size="12"
                         color="#a3a3a3"
                       />
-                      <text class="text-caption text-neutral-400">
+                      <text class="text-caption text-neutral-500">
                         {{ formatTime(request.create_time) }}
                       </text>
                     </view>
@@ -379,26 +393,26 @@
                 />
               </view>
 
-              <view class="flex items-center justify-between border-t border-neutral-700 pt-3">
+              <view class="flex items-center justify-between border-t border-tech-blue-100 pt-3">
                 <view class="flex items-center gap-2">
                   <base-icon
                     type="flag"
                     size="14"
-                    color="#f5c369"
+                    color="#08979C"
                   />
-                  <text class="text-caption text-neutral-300">
+                  <text class="text-caption text-neutral-700">
                     处理进度：
                   </text>
-                  <text class="text-caption font-semibold text-white">
+                  <text class="text-caption font-semibold text-neutral-900">
                     {{ request.process_progress || '待处理' }}
                   </text>
                 </view>
-                <view class="flex items-center gap-1 text-caption text-primary-400">
+                <view class="flex items-center gap-1 text-caption text-primary-500">
                   <text>查看详情</text>
                   <base-icon
                     type="arrow-right"
                     size="12"
-                    color="#339cff"
+                    color="#1890FF"
                   />
                 </view>
               </view>
@@ -415,7 +429,7 @@
                 size="20"
                 color="#33bf71"
               />
-              <text class="text-subtitle font-semibold text-white">
+              <text class="text-subtitle font-semibold text-tech-blue-700">
                 设备状态
               </text>
               <uni-badge
@@ -425,15 +439,15 @@
               />
             </view>
             <view
-              class="active-scale flex items-center gap-1 rounded-full border border-neutral-700 bg-neutral-800/50 px-3 py-1 transition-transform"
+              class="active-scale flex items-center gap-1 rounded-full border border-tech-blue-200 bg-white px-3 py-1 shadow-sm transition-transform"
               @click="deviceFilter = deviceFilter == 'all' ? 'normal' : deviceFilter == 'normal' ? 'abnormal' : 'all'"
             >
               <base-icon
                 :type="deviceFilter == 'all' ? 'circle-filled' : deviceFilter == 'normal' ? 'checkmarkempty' : 'closeempty'"
                 size="14"
-                color="#f5c369"
+                color="#08979C"
               />
-              <text class="text-caption text-neutral-300">
+              <text class="text-caption text-neutral-700">
                 {{ deviceFilter == 'all' ? '全部设备' : deviceFilter == 'normal' ? '仅正常' : '仅异常' }}
               </text>
             </view>
@@ -443,19 +457,19 @@
             v-if="devicesLoading"
             class="flex justify-center py-8"
           >
-            <view class="size-8 animate-spin rounded-full border-2 border-secondary-500/30 border-t-secondary-500" />
+            <view class="size-8 animate-spin rounded-full border-2 border-tech-blue-500/30 border-t-tech-blue-500" />
           </view>
 
           <view
             v-else-if="displayDevices.length == 0"
-            class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-700 bg-neutral-800/30 p-8"
+            class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-tech-blue-200 bg-white p-8"
           >
             <base-icon
               type="gear"
               size="32"
               color="#737373"
             />
-            <text class="mt-3 text-body text-neutral-400">
+            <text class="mt-3 text-body text-neutral-700">
               暂无设备数据
             </text>
             <text class="mt-1 text-caption text-neutral-500">
@@ -469,10 +483,10 @@
               class="w-full pb-2"
             >
               <view class="inline-flex gap-3 pb-2">
-                <view 
-                  v-for="device in displayDevices" 
+                <view
+                  v-for="device in displayDevices"
                   :key="device.device_status_id"
-                  class="active-scale w-40 shrink-0 rounded-xl border border-neutral-700 bg-neutral-800/60 p-4 backdrop-blur-sm transition-transform"
+                  class="active-scale w-40 shrink-0 rounded-xl border border-tech-blue-100 bg-white p-4 shadow-md transition-transform"
                 >
                   <view class="mb-3 flex items-center justify-between">
                     <view class="flex items-center gap-2">
@@ -481,17 +495,17 @@
                         size="18"
                         :color="getDeviceStatusColor(device.device_status_enum_device_status_enum_id_1)"
                       />
-                      <text class="text-body font-medium text-white">
+                      <text class="text-body font-medium text-neutral-900">
                         {{ device.device_name }}
                       </text>
                     </view>
                     <view :class="`w-2 h-2 rounded-full ${getDeviceStatusDotColor(device.device_status_enum_device_status_enum_id_1)}`" />
                   </view>
 
-                  <text class="mb-1 block text-caption text-neutral-400">
+                  <text class="mb-1 block text-caption text-neutral-500">
                     {{ device.type_name }}
                   </text>
-                  <view class="mt-3 flex items-center justify-between border-t border-neutral-700 pt-3">
+                  <view class="mt-3 flex items-center justify-between border-t border-tech-blue-100 pt-3">
                     <uni-tag
                       :text="device.status_name"
                       :type="getDeviceStatusTagColor(device.device_status_enum_device_status_enum_id_1)"
@@ -509,12 +523,12 @@
 
         <!-- 快速操作入口 -->
         <view class="mb-20">
-          <text class="mb-4 block text-subtitle font-semibold text-white">
+          <text class="mb-4 block text-subtitle font-semibold text-tech-blue-700">
             快速操作
           </text>
           <view class="grid grid-cols-3 gap-3">
             <view
-              class="active-scale flex flex-col items-center justify-center rounded-xl bg-gradient-to-br from-secondary-600 to-secondary-700 p-4 transition-transform"
+              class="active-scale flex flex-col items-center justify-center rounded-xl bg-gradient-to-br from-tech-blue-500 to-tech-blue-600 p-4 shadow-md transition-transform"
               @click="goToAI"
             >
               <base-icon
@@ -527,7 +541,7 @@
               </text>
             </view>
             <view
-              class="active-scale flex flex-col items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-primary-700 p-4 transition-transform"
+              class="active-scale flex flex-col items-center justify-center rounded-xl bg-gradient-to-br from-tech-blue-500 to-tech-blue-600 p-4 shadow-md transition-transform"
               @click="showAlertStats = true"
             >
               <base-icon
@@ -540,15 +554,15 @@
               </text>
             </view>
             <view
-              class="active-scale flex flex-col items-center justify-center rounded-xl bg-gradient-to-br from-neutral-700 to-neutral-800 p-4 transition-transform"
+              class="active-scale flex flex-col items-center justify-center rounded-xl border border-tech-blue-200 bg-white p-4 shadow-md transition-transform"
               @click="showNotificationSettings = true"
             >
               <base-icon
                 type="notification-filled"
                 size="24"
-                color="#ffffff"
+                color="#08979C"
               />
-              <text class="mt-2 text-caption font-medium text-white">
+              <text class="mt-2 text-caption font-medium text-neutral-700">
                 消息设置
               </text>
             </view>
@@ -561,8 +575,8 @@
         ref="addRequestPopupRef"
         type="center"
       >
-        <view class="mx-auto w-80 rounded-2xl bg-neutral-800 p-6">
-          <text class="mb-4 block text-title font-bold text-white">
+        <view class="mx-auto w-80 rounded-2xl bg-white p-6 shadow-xl">
+          <text class="mb-4 block text-title font-bold text-tech-blue-700">
             新增服务请求
           </text>
           
@@ -601,15 +615,15 @@
 
           <view class="mt-6 flex gap-3">
             <view
-              class="active-scale flex flex-1 items-center justify-center rounded-xl bg-neutral-700 py-3 transition-transform"
+              class="active-scale flex flex-1 items-center justify-center rounded-xl border border-tech-blue-500 bg-white py-3 transition-transform"
               @click="closeAddRequestPopup"
             >
-              <text class="text-body font-medium text-neutral-300">
+              <text class="text-body font-medium text-tech-blue-600">
                 取消
               </text>
             </view>
             <view
-              class="active-scale flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-secondary-500 to-secondary-600 py-3 transition-transform"
+              class="active-scale flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-tech-blue-500 to-tech-blue-600 py-3 transition-transform"
               @click="submitNewRequest"
             >
               <text class="text-body font-medium text-white">
@@ -625,11 +639,11 @@
         ref="alertStatsPopupRef"
         type="center"
       >
-        <view class="mx-auto w-80 rounded-2xl bg-neutral-800 p-6">
-          <text class="mb-4 block text-title font-bold text-white">
+        <view class="mx-auto w-80 rounded-2xl bg-white p-6 shadow-xl">
+          <text class="mb-4 block text-title font-bold text-tech-blue-700">
             预警数据统计
           </text>
-          
+
           <view class="space-y-4">
             <view
               v-for="stat in alertStats"
@@ -638,38 +652,38 @@
             >
               <view class="flex items-center gap-2">
                 <view :class="`w-3 h-3 rounded-full ${stat.color}`" />
-                <text class="text-body text-neutral-300">
+                <text class="text-body text-neutral-700">
                   {{ stat.type }}
                 </text>
               </view>
-              <text class="text-body font-semibold text-white">
+              <text class="text-body font-semibold text-neutral-900">
                 {{ stat.count }} 件
               </text>
             </view>
           </view>
 
-          <view class="mt-6 border-t border-neutral-700 pt-4">
+          <view class="mt-6 border-t border-tech-blue-100 pt-4">
             <view class="mb-2 flex items-center justify-between">
-              <text class="text-caption text-neutral-400">
+              <text class="text-caption text-neutral-500">
                 处理效率
               </text>
-              <text class="text-body font-semibold text-secondary-500">
+              <text class="text-body font-semibold text-tech-blue-600">
                 {{ processEfficiency }}%
               </text>
             </view>
-            <view class="h-2 w-full rounded-full bg-neutral-700">
+            <view class="h-2 w-full rounded-full bg-tech-blue-100">
               <view
                 :style="`width: ${processEfficiency}%`"
-                class="h-2 rounded-full bg-gradient-to-r from-secondary-500 to-secondary-600 transition-all duration-500"
+                class="h-2 rounded-full bg-gradient-to-r from-tech-blue-500 to-tech-blue-600 transition-all duration-500"
               />
             </view>
           </view>
 
           <view
-            class="active-scale mt-6 flex items-center justify-center rounded-xl bg-neutral-700 py-3 transition-transform"
+            class="active-scale mt-6 flex items-center justify-center rounded-xl border border-tech-blue-500 bg-white py-3 transition-transform"
             @click="closeAlertStatsPopup"
           >
-            <text class="text-body font-medium text-neutral-300">
+            <text class="text-body font-medium text-tech-blue-600">
               关闭
             </text>
           </view>
@@ -679,15 +693,15 @@
       <!-- 全局加载状态 -->
       <view
         v-if="isLoading"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/90 backdrop-blur-sm"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-white/90 backdrop-blur-sm"
       >
         <view class="flex flex-col items-center">
           <view class="relative mb-4 size-16">
-            <view class="absolute inset-0 animate-ping rounded-full border-2 border-secondary-500/30" />
-            <view class="absolute inset-2 animate-spin rounded-full border-2 border-secondary-500" />
-            <view class="absolute inset-4 rounded-full bg-gradient-to-br from-secondary-500 to-secondary-600" />
+            <view class="absolute inset-0 animate-ping rounded-full border-2 border-tech-blue-500/30" />
+            <view class="absolute inset-2 animate-spin rounded-full border-2 border-tech-blue-500" />
+            <view class="absolute inset-4 rounded-full bg-gradient-to-br from-tech-blue-500 to-tech-blue-600" />
           </view>
-          <text class="text-sm font-light tracking-wider text-neutral-300">
+          <text class="text-sm font-light tracking-wider text-neutral-700">
             加载工作台数据...
           </text>
         </view>
@@ -713,6 +727,19 @@ const deviceFilter = ref('all');
 const showAddRequestPopup = ref(false);
 const showAlertStats = ref(false);
 const showNotificationSettings = ref(false);
+
+// 分页相关
+const alertCurrentPage = ref(1);
+const alertPageSize = ref(5);
+const alertHasMore = ref(true);
+const requestCurrentPage = ref(1);
+const requestPageSize = ref(5);
+const requestHasMore = ref(true);
+const deviceCurrentPage = ref(1);
+const devicePageSize = ref(5);
+const deviceHasMore = ref(true);
+const isRefreshing = ref(false);
+const isLoadingMore = ref(false);
 
 // 统计数据
 const urgentAlertsCount = ref(0);
@@ -806,19 +833,19 @@ function getDeviceIcon(typeId) {
 
 // 获取设备状态颜色
 function getDeviceStatusColor(statusId) {
-  const colors = { 1: '#33bf71', 2: '#ff3333', 3: '#737373' };
-  return colors[statusId] || '#737373';
+  const colors = { 1: '#33bf71', 2: '#ff3333', 3: '#a3a3a3' };
+  return colors[statusId] || '#a3a3a3';
 }
 
 // 获取设备状态点颜色
 function getDeviceStatusDotColor(statusId) {
-  const colors = { 1: 'bg-success-500', 2: 'bg-danger-500', 3: 'bg-neutral-500' };
-  return colors[statusId] || 'bg-neutral-500';
+  const colors = { 1: 'bg-success-500', 2: 'bg-warning-500', 3: 'bg-neutral-400' };
+  return colors[statusId] || 'bg-neutral-400';
 }
 
 // 获取设备状态标签颜色
 function getDeviceStatusTagColor(statusId) {
-  const colors = { 1: 'success', 2: 'error', 3: 'default' };
+  const colors = { 1: 'success', 2: 'warning', 3: 'default' };
   return colors[statusId] || 'default';
 }
 
@@ -860,59 +887,105 @@ async function loadAllData() {
 }
 
 // 加载安全预警
-async function loadAlerts() {
+async function loadAlerts(isLoadMore = false) {
   try {
-    alertsLoading.value = true;
+    if (isLoadMore) {
+      if (!alertHasMore.value || isLoadingMore.value) return;
+      isLoadingMore.value = true;
+    } else {
+      alertsLoading.value = true;
+      alertCurrentPage.value = 1;
+      alertHasMore.value = true;
+    }
+    
     // 查询待处理(1)和处理中(2)的预警
     const result = await proxy.$app.db.from('security_alert')
-      .page().page(1, 20)
+      .page().page(alertCurrentPage.value, alertPageSize.value)
       .in('alert_status_enum_alert_status_enum_id_1', [1, 2])
       .order('create_time', 'desc');
     
     if (result.code == 0 && result.data) {
-      alerts.value = result.data.records || [];
+      const records = result.data.records || [];
+      if (isLoadMore) {
+        alerts.value = [...alerts.value, ...records];
+      } else {
+        alerts.value = records;
+      }
+      alertHasMore.value = records.length >= alertPageSize.value;
     }
   } catch (error) {
     console.error('加载预警失败:', error);
   } finally {
     alertsLoading.value = false;
+    isLoadingMore.value = false;
   }
 }
 
 // 加载服务请求
-async function loadRequests() {
+async function loadRequests(isLoadMore = false) {
   try {
-    requestsLoading.value = true;
+    if (isLoadMore) {
+      if (!requestHasMore.value || isLoadingMore.value) return;
+      isLoadingMore.value = true;
+    } else {
+      requestsLoading.value = true;
+      requestCurrentPage.value = 1;
+      requestHasMore.value = true;
+    }
+    
     // 查询待处理(1)和处理中(2)的请求
     const result = await proxy.$app.db.from('property_service_request')
-      .page().page(1, 20)
+      .page().page(requestCurrentPage.value, requestPageSize.value)
       .in('request_status_enum_request_status_enum_id_1', [1, 2])
       .order('create_time', 'desc');
     
     if (result.code == 0 && result.data) {
-      requests.value = result.data.records || [];
+      const records = result.data.records || [];
+      if (isLoadMore) {
+        requests.value = [...requests.value, ...records];
+      } else {
+        requests.value = records;
+      }
+      requestHasMore.value = records.length >= requestPageSize.value;
     }
   } catch (error) {
     console.error('加载请求失败:', error);
   } finally {
     requestsLoading.value = false;
+    isLoadingMore.value = false;
   }
 }
 
 // 加载设备状态
-async function loadDevices() {
+async function loadDevices(isLoadMore = false) {
   try {
-    devicesLoading.value = true;
+    if (isLoadMore) {
+      if (!deviceHasMore.value || isLoadingMore.value) return;
+      isLoadingMore.value = true;
+    } else {
+      devicesLoading.value = true;
+      deviceCurrentPage.value = 1;
+      deviceHasMore.value = true;
+    }
+    
     const result = await proxy.$app.db.from('device_status')
-      .page().page(1, 20).order('last_update_time', 'desc');
+      .page().page(deviceCurrentPage.value, devicePageSize.value)
+      .order('last_update_time', 'desc');
     
     if (result.code == 0 && result.data) {
-      devices.value = result.data.records || [];
+      const records = result.data.records || [];
+      if (isLoadMore) {
+        devices.value = [...devices.value, ...records];
+      } else {
+        devices.value = records;
+      }
+      deviceHasMore.value = records.length >= devicePageSize.value;
     }
   } catch (error) {
     console.error('加载设备失败:', error);
   } finally {
     devicesLoading.value = false;
+    isLoadingMore.value = false;
   }
 }
 
@@ -955,6 +1028,62 @@ function refreshAllData() {
   loadAllData();
 }
 
+// 下拉刷新
+async function onRefresh() {
+  isRefreshing.value = true;
+  try {
+    // 重置分页并重新加载所有数据
+    alertCurrentPage.value = 1;
+    requestCurrentPage.value = 1;
+    deviceCurrentPage.value = 1;
+    alertHasMore.value = true;
+    requestHasMore.value = true;
+    deviceHasMore.value = true;
+    
+    await Promise.all([
+      loadAlerts(),
+      loadRequests(),
+      loadDevices(),
+    ]);
+    
+    calculateStats();
+  } catch (error) {
+    console.error('刷新失败:', error);
+  } finally {
+    isRefreshing.value = false;
+  }
+}
+
+// 上拉加载更多
+async function onLoadMore() {
+  if (isLoadingMore.value) return;
+  
+  isLoadingMore.value = true;
+  try {
+    // 按顺序加载更多数据
+    if (alertHasMore.value) {
+      alertCurrentPage.value++;
+      await loadAlerts(true);
+    }
+    
+    if (requestHasMore.value) {
+      requestCurrentPage.value++;
+      await loadRequests(true);
+    }
+    
+    if (deviceHasMore.value) {
+      deviceCurrentPage.value++;
+      await loadDevices(true);
+    }
+    
+    calculateStats();
+  } catch (error) {
+    console.error('加载更多失败:', error);
+  } finally {
+    isLoadingMore.value = false;
+  }
+}
+
 // 跳转到预警详情
 function goToAlertDetail(alertId) {
   proxy.$app.router.navigate.to().url(`/pages/security_alert_detail/index?security_alert_id=${alertId}`).type('page');
@@ -968,6 +1097,11 @@ function goToRequestDetail(requestId) {
 // 跳转到AI助手
 function goToAI() {
   proxy.$app.router.navigate.to().url('/pages/ai_assistant/index').type('page');
+}
+
+// 跳转到智能家居主页
+function goToSmartHome() {
+  proxy.$app.router.navigate.to().url('/pages/smart_home_main/index').type('page');
 }
 
 // 打开新增请求弹窗
@@ -1120,47 +1254,47 @@ function debounce(func, wait) {
 
 /* 样式穿透 */
 ::v-deep .uni-easyinput__content {
-  background-color: rgba(38, 38, 38, 0.8) !important;
-  border: 1px solid rgba(115, 115, 115, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
   border-radius: 12px !important;
-  color: #f5f5f5 !important;
+  color: #171717 !important;
 }
 
 ::v-deep .uni-easyinput__content-input {
   background-color: transparent !important;
-  color: #f5f5f5 !important;
+  color: #171717 !important;
   border-radius: 12px !important;
 }
 
 ::v-deep .uni-easyinput__placeholder {
-  color: #737373 !important;
+  color: #a3a3a3 !important;
 }
 
 ::v-deep .uni-easyinput__content.input-focus {
-  border-color: #f5c369 !important;
-  box-shadow: 0 0 0 2px rgba(245, 195, 105, 0.2) !important;
-  background: rgba(26, 26, 26, 0.9) !important;
+  border-color: #08979C !important;
+  box-shadow: 0 0 0 2px rgba(8, 151, 156, 0.2) !important;
+  background: rgba(255, 255, 255, 1) !important;
 }
 
 ::v-deep .uni-forms-item__label {
-  color: #f5c369 !important;
+  color: #08979C !important;
   letter-spacing: 0.5px;
   font-weight: 600;
 }
 
 ::v-deep .uni-data-select {
-  background-color: rgba(38, 38, 38, 0.8) !important;
-  border: 1px solid rgba(115, 115, 115, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
   border-radius: 12px !important;
-  color: #f5f5f5 !important;
+  color: #171717 !important;
 }
 
 ::v-deep .uni-data-select__input {
-  color: #f5f5f5 !important;
+  color: #171717 !important;
 }
 
 ::v-deep .uni-data-select__placeholder {
-  color: #737373 !important;
+  color: #a3a3a3 !important;
 }
 
 /* 滚动条样式 */

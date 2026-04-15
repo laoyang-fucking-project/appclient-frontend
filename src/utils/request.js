@@ -43,14 +43,21 @@ export const handleUnauthorized = () => {
 // 构建请求头（导出供 excel 等需自定义 headers 的场景合并 token 使用）
 export const buildHeaders = () => {
     const token = storage.getItem("baas_token");
+    const agentToken = storage.getItem("agent_token");
+    const agentSign = storage.getItem("agent_sign");
 
-    return {
+    const headers = {
         'content-type': 'application/json',
         "Authorization": token ? `Bearer ${token}` : '',
         "APP_ID": import.meta.env.VITE_APP_ID,
         "APP_TYPE": import.meta.env.VITE_APP_TYPE,
         'Accept-Language': getLanguageHeader()
     };
+
+    if (agentToken) headers['X-Agent-Token'] = agentToken;
+    if (agentSign) headers['X-Agent-Sign'] = agentSign;
+
+    return headers;
 }
 
 // 构建完整URL（导出供 excel 等使用）

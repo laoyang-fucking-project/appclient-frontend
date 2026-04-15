@@ -131,7 +131,9 @@ export default {
         no_link_available: "No link available",
         link_copied: "Link copied",
         reminder_sent: "Reminder sent",
-        reminder_failed: "Failed to send reminder"
+        reminder_failed: "Failed to send reminder",
+        remind_rate_limit: "Too frequent, please try again in 1 minute",
+        copy_failed: "Copy failed"
     }
 
 }

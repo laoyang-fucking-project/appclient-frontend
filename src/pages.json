@@ -49,6 +49,14 @@
 "enableShareTimeline": true
             }
     }, {
+        "path": "device_remote_control/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
         "path": "property_home/index",
         "style":  {
                 "navigationBarTitleText": "",
@@ -90,6 +98,30 @@
             }
     }, {
         "path": "security_alert_list/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "sensor_realtime_data/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "smart_home_analysis/index",
+        "style":  {
+                "navigationBarTitleText": "",
+                "navigationStyle": "default",
+"enableShareAppMessage": true,
+"enableShareTimeline": true
+            }
+    }, {
+        "path": "smart_home_main/index",
         "style":  {
                 "navigationBarTitleText": "",
                 "navigationStyle": "default",

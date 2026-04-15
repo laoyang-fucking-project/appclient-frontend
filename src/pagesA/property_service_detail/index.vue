@@ -5,27 +5,24 @@
       class="absolute left-0 top-0 h-screen w-full overflow-hidden"
       style="position: fixed;"
     >
-      <view class="absolute inset-0 bg-gradient-to-br from-neutral-900 via-neutral-800 to-primary-900" />
-      <view class="absolute -left-10 top-1/4 size-60 rounded-full bg-gradient-to-tr from-secondary-500/10 via-transparent to-transparent blur-3xl" />
-      <view class="absolute -right-10 bottom-1/3 size-80 rounded-full bg-gradient-to-tl from-primary-600/5 via-transparent to-transparent blur-3xl" />
-      <view class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-secondary-500/30 to-transparent" />
+      <view class="absolute inset-0 bg-gradient-to-b from-tech-blue-50 via-tech-blue-100 to-tech-blue-50" />
     </view>
 
     <!-- 自定义loading -->
     <view
       v-if="loading"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/90 backdrop-blur-md"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-tech-blue-50/90 backdrop-blur-md"
     >
       <view class="flex flex-col items-center">
         <view class="relative mb-4 size-20">
-          <view class="absolute inset-0 animate-ping rounded-full border-2 border-secondary-500/30" />
-          <view class="absolute inset-2 animate-spin rounded-full border-2 border-secondary-500" />
-          <view class="absolute inset-4 rounded-full bg-gradient-to-br from-secondary-500 to-secondary-600" />
+          <view class="absolute inset-0 animate-ping rounded-full border-2 border-tech-blue-500/30" />
+          <view class="absolute inset-2 animate-spin rounded-full border-2 border-tech-blue-500" />
+          <view class="absolute inset-4 rounded-full bg-gradient-to-br from-tech-blue-500 to-tech-blue-600" />
         </view>
-        <text class="text-sm font-light tracking-wider text-neutral-300">
+        <text class="text-sm font-light tracking-wider text-tech-blue-600">
           加载中...
         </text>
-        <text class="mt-1 text-xs text-neutral-500">
+        <text class="mt-1 text-xs text-tech-blue-500">
           智慧社区，服务至上
         </text>
       </view>
@@ -42,16 +39,16 @@
       <!-- 返回按钮 -->
       <view class="mb-6 flex items-center">
         <view
-          class="flex size-10 items-center justify-center rounded-full border border-neutral-700 bg-neutral-800/80 backdrop-blur-sm transition-opacity active:opacity-80"
+          class="flex size-10 items-center justify-center rounded-full border border-tech-blue-500 bg-white backdrop-blur-sm transition-opacity active:opacity-80"
           @click="goBack"
         >
           <base-icon
             type="left"
             size="20"
-            color="#f5c369"
+            color="#1890FF"
           />
         </view>
-        <text class="ml-3 text-title font-bold text-white">
+        <text class="ml-3 text-title font-bold text-tech-blue-700">
           物业请求详情
         </text>
       </view>
@@ -59,10 +56,10 @@
       <!-- 请求卡片 -->
       <view
         v-if="requestDetail"
-        class="mb-6 overflow-hidden rounded-2xl border border-neutral-700 bg-neutral-800/80 shadow-2xl backdrop-blur-md"
+        class="mb-6 overflow-hidden rounded-2xl border border-tech-blue-200 bg-white shadow-2xl"
       >
         <!-- 头部装饰 -->
-        <view class="h-2 bg-gradient-to-r from-secondary-500 via-primary-500 to-secondary-500" />
+        <view class="h-2 bg-gradient-to-r from-tech-blue-500 via-tech-blue-400 to-tech-blue-500" />
         
         <!-- 内容区域 -->
         <view class="p-5">
@@ -73,13 +70,13 @@
                 <base-icon
                   type="gear-filled"
                   size="20"
-                  color="#f5c369"
+                  color="#1890FF"
                 />
-                <text class="text-subtitle font-semibold text-white">
+                <text class="text-subtitle font-semibold text-tech-blue-700">
                   服务请求
                 </text>
               </view>
-              <text class="text-hero font-bold leading-tight text-white">
+              <text class="text-hero font-bold leading-tight text-tech-blue-700">
                 {{ requestDetail.request_type_enum_request_type_enum_id_1_type_name || '物业报修' }}
               </text>
             </view>
@@ -98,92 +95,132 @@
           <!-- 信息卡片 -->
           <view class="space-y-4">
             <!-- 申请时间 -->
-            <view class="rounded-xl border border-neutral-700 bg-neutral-900/60 p-4">
+            <view class="rounded-xl border border-tech-blue-200 bg-tech-blue-50 p-4">
               <view class="mb-2 flex items-center gap-2">
                 <base-icon
                   type="calendar-filled"
                   size="16"
-                  color="#a3a3a3"
+                  color="#1890FF"
                 />
-                <text class="text-caption text-neutral-400">
+                <text class="text-caption text-tech-blue-500">
                   申请时间
                 </text>
               </view>
-              <text class="text-body text-white">
+              <text class="text-body text-tech-blue-700">
                 {{ formatDate(requestDetail.create_time) || '2024-06-01 11:00:00' }}
               </text>
             </view>
 
             <!-- 申请用户 -->
-            <view class="rounded-xl border border-neutral-700 bg-neutral-900/60 p-4">
+            <view class="rounded-xl border border-tech-blue-200 bg-tech-blue-50 p-4">
               <view class="mb-2 flex items-center gap-2">
                 <base-icon
                   type="person-filled"
                   size="16"
-                  color="#a3a3a3"
+                  color="#1890FF"
                 />
-                <text class="text-caption text-neutral-400">
+                <text class="text-caption text-tech-blue-500">
                   申请用户
                 </text>
               </view>
-              <text class="text-body text-white">
+              <text class="text-body text-tech-blue-700">
                 {{ requestDetail.user_info_user_info_id_1_phone_number || '13800000000' }}
               </text>
             </view>
 
             <!-- 处理进度 -->
-            <view class="rounded-xl border border-neutral-700 bg-neutral-900/60 p-4">
+            <view class="rounded-xl border border-tech-blue-200 bg-tech-blue-50 p-4">
               <view class="mb-2 flex items-center justify-between">
                 <view class="flex items-center gap-2">
                   <base-icon
                     type="refresh-filled"
                     size="16"
-                    color="#a3a3a3"
+                    color="#1890FF"
                   />
-                  <text class="text-caption text-neutral-400">
+                  <text class="text-caption text-tech-blue-500">
                     处理进度
                   </text>
                 </view>
-                <text class="text-caption font-medium text-secondary-500">
-                  {{ requestDetail.process_progress ? '已更新' : '待更新' }}
-                </text>
               </view>
-              <text class="text-body text-white">
-                {{ requestDetail.process_progress || '等待物业人员处理' }}
+              <text class="text-body text-tech-blue-700">
+                {{ requestDetail.process_progress || '暂无处理进度' }}
               </text>
             </view>
 
             <!-- 请求详情 -->
-            <view class="rounded-xl border border-neutral-700 bg-neutral-900/60 p-4">
+            <view class="rounded-xl border border-tech-blue-200 bg-tech-blue-50 p-4">
               <view class="mb-2 flex items-center gap-2">
                 <base-icon
                   type="info-filled"
                   size="16"
-                  color="#a3a3a3"
+                  color="#1890FF"
                 />
-                <text class="text-caption text-neutral-400">
+                <text class="text-caption text-tech-blue-500">
                   请求详情
                 </text>
               </view>
-              <text class="text-body leading-relaxed text-white">
+              <text class="text-body leading-relaxed text-tech-blue-700">
                 {{ requestDetail.description || '电梯故障，急需维修' }}
               </text>
             </view>
           </view>
 
-          <!-- 操作按钮 -->
-          <view class="mt-8 border-t border-neutral-700 pt-6">
-            <view
-              class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-secondary-500 to-secondary-600 py-4 font-semibold text-white shadow-lg transition-opacity active:opacity-90"
-              @click="openEditPopup"
+          <!-- 状态更新区域（仅物业角色可见） -->
+          <view
+            v-if="isPropertyRole"
+            class="mt-6 border-t border-tech-blue-200 pt-6"
+          >
+            <text class="mb-4 block text-subtitle font-semibold text-tech-blue-700">
+              状态更新
+            </text>
+            <uni-forms
+              label-position="top"
+              label-width="100%"
+            >
+              <!-- 状态选择 -->
+              <uni-forms-item
+                name="status"
+                label="请求状态"
+              >
+                <uni-data-select
+                  v-model="editForm.request_status_enum_request_status_enum_id_1"
+                  :localdata="statusOptions"
+                  placeholder="请选择状态"
+                  clear
+                  placement="bottom"
+                  class="box-border"
+                />
+              </uni-forms-item>
+
+              <!-- 处理进度 -->
+              <uni-forms-item
+                name="progress"
+                label="处理进度"
+              >
+                <uni-easyinput
+                  v-model="editForm.process_progress"
+                  type="textarea"
+                  placeholder="请输入处理进度..."
+                  clearable
+                  maxlength="-1"
+                  class="box-border"
+                  @input="handleProgressInput"
+                />
+              </uni-forms-item>
+            </uni-forms>
+
+            <!-- 保存按钮 -->
+            <button
+              class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-tech-blue-500 to-tech-blue-600 py-4 font-semibold text-white shadow-lg transition-opacity active:opacity-90 border-none"
+              @click="saveProgress"
             >
               <base-icon
-                type="compose"
+                type="checkmarkempty"
                 size="18"
                 color="#ffffff"
               />
-              <text>更新处理进度</text>
-            </view>
+              <text>保存</text>
+            </button>
           </view>
         </view>
       </view>
@@ -193,98 +230,29 @@
         v-else-if="!loading"
         class="flex flex-col items-center justify-center py-20"
       >
-        <view class="mb-6 flex size-24 items-center justify-center rounded-full border border-neutral-700 bg-neutral-800/80 backdrop-blur-sm">
+        <view class="mb-6 flex size-24 items-center justify-center rounded-full border border-tech-blue-200 bg-white">
           <base-icon
             type="help-filled"
             size="40"
-            color="#737373"
+            color="#1890FF"
           />
         </view>
-        <text class="mb-2 text-body text-neutral-400">
+        <text class="mb-2 text-body text-tech-blue-600">
           未找到请求详情
         </text>
-        <text class="text-caption text-neutral-500">
+        <text class="text-caption text-tech-blue-500">
           请检查请求ID是否正确
         </text>
         <view
-          class="mt-6 rounded-full border border-neutral-700 bg-neutral-800/80 px-6 py-3 backdrop-blur-sm transition-opacity active:opacity-80"
+          class="mt-6 rounded-full border border-tech-blue-500 bg-white px-6 py-3 transition-opacity active:opacity-80"
           @click="goBack"
         >
-          <text class="text-body text-white">
+          <text class="text-body text-tech-blue-600">
             返回列表
           </text>
         </view>
       </view>
     </scroll-view>
-
-    <!-- 编辑弹窗 -->
-    <uni-popup
-      ref="editPopupRef"
-      type="center"
-    >
-      <view class="w-80 rounded-2xl border border-neutral-700 bg-neutral-800/95 p-6 backdrop-blur-xl">
-        <text class="mb-6 block text-title font-bold text-white">
-          更新处理进度
-        </text>
-        
-        <uni-forms
-          label-position="top"
-          label-width="100%"
-        >
-          <!-- 状态选择 -->
-          <uni-forms-item
-            name="status"
-            label="请求状态"
-          >
-            <uni-data-select
-              v-model="editForm.request_status_enum_request_status_enum_id_1"
-              :localdata="statusOptions"
-              placeholder="请选择状态"
-              clear
-              placement="bottom"
-              class="box-border"
-            />
-          </uni-forms-item>
-
-          <!-- 处理进度 -->
-          <uni-forms-item
-            name="progress"
-            label="处理进度"
-          >
-            <uni-easyinput
-              v-model="editForm.process_progress"
-              type="textarea"
-              placeholder="请输入处理进度..."
-              clearable
-              maxlength="-1"
-              class="box-border"
-              @input="handleProgressInput"
-            />
-          </uni-forms-item>
-        </uni-forms>
-
-        <!-- 弹窗操作按钮 -->
-        <view class="mt-8 flex gap-3">
-          <view
-            class="flex flex-1 items-center justify-center rounded-xl border border-neutral-600 bg-neutral-700/80 py-3 font-medium text-white backdrop-blur-sm transition-opacity active:opacity-80"
-            @click="closeEditPopup"
-          >
-            <text>取消</text>
-          </view>
-          <view
-            class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-secondary-500 to-secondary-600 py-3 font-semibold text-white shadow-lg transition-opacity active:opacity-90"
-            @click="saveProgress"
-          >
-            <base-icon
-              type="checkmarkempty"
-              size="18"
-              color="#ffffff"
-            />
-            <text>保存</text>
-          </view>
-        </view>
-      </view>
-    </uni-popup>
   </base-layout>
 </template>
 
@@ -295,11 +263,11 @@ const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const refreshing = ref(false);
 const requestDetail = ref(null);
-const editPopupRef = ref(null);
 const editForm = ref({
   request_status_enum_request_status_enum_id_1: null,
   process_progress: '',
 });
+const currentUser = ref(null);
 
 // 状态选项
 const statusOptions = ref([
@@ -323,8 +291,23 @@ const statusColorClass = computed(() => {
   }
 });
 
+// 计算属性：是否为物业角色
+const isPropertyRole = computed(() => {
+  return currentUser.value?.role_enum_role_enum_id_1 === 2;
+});
+
 // 页面加载
 onLoad(async (options) => {
+  // 获取当前用户信息
+  try {
+    const userRes = await proxy.$app.auth.getUser();
+    if (userRes.success) {
+      currentUser.value = userRes.data;
+    }
+  } catch (error) {
+    console.error('获取用户信息失败:', error);
+  }
+
   const requestId = options.property_service_request_id;
   if (requestId) {
     await loadRequestDetail(requestId);
@@ -370,21 +353,6 @@ const handleProgressInput = () => {
   });
 };
 
-// 打开编辑弹窗
-const openEditPopup = () => {
-  editPopupRef.value.open();
-};
-
-// 关闭编辑弹窗
-const closeEditPopup = () => {
-  editPopupRef.value.close();
-  // 重置表单为原始值
-  if (requestDetail.value) {
-    editForm.value.request_status_enum_request_status_enum_id_1 = requestDetail.value.request_status_enum_request_status_enum_id_1;
-    editForm.value.process_progress = requestDetail.value.process_progress || '';
-  }
-};
-
 // 保存进度
 const saveProgress = async () => {
   // 表单验证
@@ -411,12 +379,11 @@ const saveProgress = async () => {
       .eq('property_service_request_id', requestDetail.value.property_service_request_id);
 
     if (result.success) {
-      await proxy.$app.ui.toast().level('success').duration(3000).message('更新成功');
-      closeEditPopup();
+      await proxy.$app.ui.toast().level('success').duration(3000).message('保存成功');
       // 重新加载数据
       await loadRequestDetail(requestDetail.value.property_service_request_id);
     } else {
-      await proxy.$app.ui.toast().level('error').duration(3000).message('更新失败');
+      await proxy.$app.ui.toast().level('error').duration(3000).message('保存失败');
     }
   } finally {
     loading.value = false;
@@ -440,62 +407,62 @@ const formatDate = (dateString) => {
 <style>
 /* 输入框样式穿透 */
 ::v-deep .uni-easyinput__content {
-  background-color: rgba(26, 26, 26, 0.8) !important;
-  border: 1px solid rgba(245, 195, 105, 0.3) !important;
+  background-color: rgba(230, 247, 255, 0.8) !important;
+  border: 1px solid rgba(24, 144, 255, 0.3) !important;
   border-radius: 12px !important;
-  color: #f5f5f5 !important;
+  color: #0050B3 !important;
 }
 
 ::v-deep .uni-easyinput__content-input {
   background-color: transparent !important;
-  color: #f5f5f5 !important;
+  color: #0050B3 !important;
   border-radius: 12px !important;
 }
 
 ::v-deep .uni-easyinput__placeholder {
-  color: #a3a3a3 !important;
+  color: #40A9FF !important;
 }
 
 ::v-deep .uni-easyinput__content.input-focus {
-  border-color: #f5c369 !important;
-  box-shadow: 0 0 0 2px rgba(245, 195, 105, 0.2) !important;
-  background: rgba(38, 38, 38, 0.9) !important;
+  border-color: #1890FF !important;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2) !important;
+  background: rgba(186, 231, 255, 0.9) !important;
 }
 
 /* 表单标签 */
 ::v-deep .uni-forms-item__label {
-  color: #f5c369 !important;
+  color: #0050B3 !important;
   letter-spacing: 0.5px;
   font-weight: 600;
 }
 
 /* 下拉选择器样式 */
 ::v-deep .uni-data-select {
-  background-color: rgba(26, 26, 26, 0.8) !important;
-  border: 1px solid rgba(245, 195, 105, 0.3) !important;
+  background-color: rgba(230, 247, 255, 0.8) !important;
+  border: 1px solid rgba(24, 144, 255, 0.3) !important;
   border-radius: 12px !important;
 }
 
 ::v-deep .uni-data-select__input {
-  color: #f5f5f5 !important;
+  color: #0050B3 !important;
 }
 
 ::v-deep .uni-data-select__placeholder {
-  color: #a3a3a3 !important;
+  color: #40A9FF !important;
 }
 
 ::v-deep .uni-data-select__selector {
-  background-color: rgba(26, 26, 26, 0.95) !important;
-  border: 1px solid rgba(245, 195, 105, 0.3) !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(24, 144, 255, 0.3) !important;
   border-radius: 12px !important;
 }
 
 ::v-deep .uni-data-select__selector-item {
-  color: #f5f5f5 !important;
+  color: #0050B3 !important;
 }
 
 ::v-deep .uni-data-select__selector-item:hover {
-  background-color: rgba(245, 195, 105, 0.1) !important;
+  background-color: rgba(24, 144, 255, 0.1) !important;
 }
 
 /* 弹窗动画 */
@@ -526,16 +493,16 @@ const formatDate = (dateString) => {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(38, 38, 38, 0.3);
+  background: rgba(186, 231, 255, 0.3);
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 195, 105, 0.5);
+  background: rgba(24, 144, 255, 0.5);
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 195, 105, 0.7);
+  background: rgba(24, 144, 255, 0.7);
 }
 </style>

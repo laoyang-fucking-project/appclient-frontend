@@ -5,10 +5,9 @@
     </button>
   </view>
   <view class="radios flex justify-center text-[28rpx]">
-    <label class="radio flex justify-center items-center">
+    <view class="radio flex justify-center items-center" @click="isCheck">
       <uni-icons
           class="mr-2"
-          @click="isCheck"
           :type="radio1 ? 'checkbox-filled' : 'circle'"
           size="20"
           :color="radio1 ? '#22c55e' : '#cbd5e1'"
@@ -20,7 +19,7 @@
           <span @click.stop="privacy_click" class="text-primary-500 hover:text-primary-600 cursor-pointer"
           >《{{ t('login.privacy_agreement') }}》</span>
         </span>
-    </label>
+    </view>
   </view>
   <view v-show="show_mock" class="flex justify-center mt-2">
     <text class="mock p-2">
@@ -44,12 +43,17 @@ const {proxy} = getCurrentInstance();
 const t = proxy.$tt;
 
 const radio1 = ref(false)
-const isCheck = () => {
+const isCheck = (event) => {
+  if (event) {
+    event.stopPropagation();
+  }
+  // 直接更新状态，确保同步
   radio1.value = !radio1.value;
 }
 
 function login_click() {
-  if (radio1.value) {
+  // 确保获取最新的选中状态
+  if (radio1.value === true) {
 
     if (show_mock.value) {
 
