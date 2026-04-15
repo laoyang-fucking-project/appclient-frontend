@@ -1,5 +1,5 @@
 {
-    "name": "%VITE_APP_NAME%",
+    "name": "test1",
     "appid": "__UNI__0817A1B",
     "description": "",
     "versionName": "1.0.0",
@@ -73,6 +73,9 @@
                 }
             }
         }
+    },
+    "app-harmony": {
+        "projectPath": "/home/axiaobo/.local/share/bottles/bottles/HbuilderX/drive_c/users/steamuser/DevEcoStudioProjects/MyApplication"
     },
     /* 快应用特有相关 */
     "quickapp": {},
